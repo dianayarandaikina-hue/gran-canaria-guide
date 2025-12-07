@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Гид по Гран Канарии от Дианы – месяц в Лас Пальмас</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Практичный travel-гид по Гран Канарии и Лас Пальмас: маршруты на каждый день, пляжи, серфинг, хайки, заведения и готовые карты.">
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --accent: #f4b41a;
+      --accent-soft: rgba(244, 180, 26, 0.1);
+      --text: #f8fafc;
+      --muted: #cbd5f5;
+      --card: #0f172a;
+      --border: rgba(148, 163, 184, 0.4);
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    header {
+      padding: 12px 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .tagline {
+      font-size: 12px;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f97316, #f97316 40%, transparent 100%);
+      box-shadow: 0 0 6px #f97316;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr);
+      gap: 32px;
+      padding: 24px 0 40px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .hero-main h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero-main h1 span {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 20px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .hero-pill span {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(120deg, #f97316, #f4b41a);
+      color: #020617;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 10px 25px rgba(248, 250, 252, 0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary span {
+      font-size: 16px;
+    }
+
+    .btn-ghost {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .trust-note {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-note strong {
+      color: #e5e7eb;
+    }
+
+    .hero-price {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .hero-price strong {
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .hero-aside {
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at top, rgba(250, 204, 21, 0.15), #020617 55%);
+      padding: 16px 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-aside::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 10% 0, rgba(244, 180, 26, 0.22), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-aside-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: linear-gradient(135deg, #1e293b, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      text-align: center;
+      color: var(--muted);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .hero-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: grid;
+      gap: 4px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill-small {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr);
+      gap: 28px;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-aside {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding-inline: 14px;
+      }
+      .hero-main h1 {
+        font-size: 26px;
+      }
+    }
+
+    section {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .card {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), #020617);
+      padding: 14px 16px 14px;
+    }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .list li {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .list li span.icon {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-top: 1px;
+    }
+
+    .highlight {
+      color: #e5e7eb;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .columns-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .columns-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--muted);
+    }
+
+    .price-card {
+      border-radius: 16px;
+      border: 1px solid rgba(250, 204, 21, 0.6);
+      background: radial-gradient(circle at top, rgba(250, 204, 21, 0.18), #020617 55%);
+      padding: 16px;
+    }
+
+    .price-main {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .price-main span {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .price-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .cta-col {
+      display: grid;
+      gap: 12px;
+    }
+
+    .bonus {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+    }
+
+    .faq-item {
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .faq-q {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .faq-a {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .link {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <div class="logo">DIANA TRAVEL NOTES</div>
+        <div class="tagline">Гид по Гран Канарии / Las Palmas de Gran Canaria</div>
+      </div>
+      <div class="badge">
+        <div class="dot"></div>
+        Живой гайд, основанный на реальном месяце жизни на острове
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-main">
+        <h1>
+          Месяц на Гран Канарии: <span>готовый маршрут</span> с бегом, серфом, дюнами и морем
+        </h1>
+        <p class="hero-sub">
+          Практичный travel-гид для пары: Las Canteras, дюны Маспаломас, серфинг, хайки, авто-маршруты по острову и Тенерифе. 
+          Все собрано в одном месте: карты, дни по слоям, комментарии и мои личные заметки.
+        </p>
+
+        <div class="hero-pill">
+          <span>Маршруты по дням на 30 дней</span>
+          <span>Las Palmas, дюны, горы, Тенерифе</span>
+          <span>Формат: PDF + Google Maps</span>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#buy" class="btn-primary">
+            Получить гид <span>→</span>
+          </a>
+          <button class="btn-ghost" onclick="document.getElementById('content').scrollIntoView({behavior: 'smooth'})">
+            Посмотреть, что внутри
+          </button>
+        </div>
+
+        <div class="trust-note">
+          <span>💬</span>
+          <span>Не сухой путеводитель, а живой маршрут: как если бы подруга с опытом уже пожила в Лас Пальмас и все расписала.</span>
+        </div>
+
+        <div class="hero-price">
+          Стартовая цена предзаказа: <strong>29 €</strong> <span style="font-size:12px; color:var(--muted);"> (потом будет дороже)</span>
+        </div>
+      </div>
+
+      <aside class="hero-aside">
+        <div class="hero-aside-inner">
+          <div class="hero-photo">
+            Тут будет ваша фотография или обложка гида. 
+            Пока можно заменить на картинку с Las Canteras / дюнами Маспаломас.
+          </div>
+          <div class="hero-meta">
+            <div><strong>Автор:</strong> Диана, маркетолог и бегун, которая системно планирует и путешествия тоже 🙂</div>
+            <div><strong>Фокус:</strong> не "галочки", а баланс жизни, работы и удовольствия на острове.</div>
+            <div class="pill-row">
+              <span class="pill-small">🏃 Маршруты для бега</span>
+              <span class="pill-small">🏄 Серф и океан</span>
+              <span class="pill-small">🚗 Авто-поездки</span>
+              <span class="pill-small">🌋 Тенерифе</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <main>
+      <div id="content">
+        <!-- Для кого -->
+        <section>
+          <h2 class="section-title">Для кого этот гид</h2>
+          <p class="section-sub">
+            Этот гид не про "галопом по острову". Он для вас, если вы хотите прожить Гран Канарию: с утром на пробежке, днем в океане, а выходными в горах и на дюнах.
+          </p>
+          <div class="card">
+            <ul class="list">
+              <li>
+                <span class="icon">✔</span>
+                <span>Вы едете на <span class="highlight">2–4 недели</span> на Гран Канарию и хотите заранее понимать, чем будете заниматься каждый день.</span>
+              </li>
+              <li>
+                <span class="icon">✔</span>
+                <span>Вы едете парой, один из вас <span class="highlight">работает удаленно</span>, второй хочет серф, прогулки, исследования.</span>
+              </li>
+              <li>
+                <span class="icon">✔</span>
+                <span>Вам важен <span class="highlight">баланс</span>: и пляж, и горы, и города, и немного "пожить как местные".</span>
+              </li>
+              <li>
+                <span class="icon">✔</span>
+                <span>Вы любите <span class="highlight">структуру</span>: карты, слои, списки, а не "гуглите по ходу дела".</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Что внутри -->
+        <section>
+          <h2 class="section-title">Что внутри гида</h2>
+          <p class="section-sub">
+            Вы получаете не просто список мест, а связанный маршрут. Каждый день можно открыть как слой на карте или как страницу в PDF.
+          </p>
+
+          <div class="columns-2">
+            <div class="card">
+              <div class="tag">Часть 1. Las Palmas и ваша неделя отпуска</div>
+              <ul class="list" style="margin-top:8px;">
+                <li><span class="icon">1.</span><span>Маршруты по Las Canteras: где бегать, где снорклить, где встречать закат.</span></li>
+                <li><span class="icon">2.</span><span>Vegueta и Triana: как совместить прогулки, еду и рождественскую атмосферу.</span></li>
+                <li><span class="icon">3.</span><span>Bandama и Jardín Canario: легкий хайк и зелень в одном дне.</span></li>
+                <li><span class="icon">4.</span><span>Poema del Mar + серф на La Cicer как запасной "погода не летная" сценарий.</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="tag">Часть 2. Выходные на машине</div>
+              <ul class="list" style="margin-top:8px;">
+                <li><span class="icon">🚗</span><span>Маршрут 1: горы, Roque Nublo, Pico de las Nieves, Tejeda.</span></li>
+                <li><span class="icon">🏖</span><span>Маршрут 2: дюны Маспаломас, Meloneras, Puerto de Mogán.</span></li>
+                <li><span class="icon">🌊</span><span>Маршрут 3: Agaete, Puerto de Las Nieves, природные бассейны.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="columns-2" style="margin-top:12px;">
+            <div class="card">
+              <div class="tag">Часть 3. День за днем, когда муж работает</div>
+              <ul class="list" style="margin-top:8px;">
+                <li><span class="icon">🏄</span><span>Дневные сценарии для вас: серф, прогулки, сноркелинг, кафе.</span></li>
+                <li><span class="icon">🌅</span><span>Вечера для вас двоих: где не слишком шумно, но атмосферно.</span></li>
+                <li><span class="icon">📍</span><span>Слои по дням в Google Maps: можно открыть только нужную дату.</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="tag">Часть 4. Бонус: Тенерифе</div>
+              <ul class="list" style="margin-top:8px;">
+                <li><span class="icon">🛳</span><span>Как удобнее добраться с Гран Канарии и не устать.</span></li>
+                <li><span class="icon">🌋</span><span>Маршрут на 2 дня: Teide, Masca, Los Gigantes, Las Teresitas.</span></li>
+                <li><span class="icon">📸</span><span>Где действительно стоит тратить время, а что можно пропустить.</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Обо мне -->
+        <section>
+          <h2 class="section-title">Кто автор гида</h2>
+          <div class="card">
+            <p class="muted">
+              Я Диана. По основному профилю я продукт- и маркетинг-менеджер, по духу — тревел-планер. 
+              Я люблю собирать не просто "список мест", а систему, в которой понятен каждый день.
+            </p>
+            <p class="muted" style="margin-top:8px;">
+              Гран Канария и Las Palmas для меня стали идеальным сочетанием: 
+              <span class="highlight">океан, бег, работа, прогулки, кафе, горы и дюны</span>. 
+              Этот гид родился из реального маршрута, который мы прожили вместе с мужем — с поправкой на то, что он работал, а я исследовала остров.
+            </p>
+            <p class="muted" style="margin-top:8px;">
+              Этот продукт не про "лайфстайл ради картинок", а про то, как действительно провести месяц на острове, не выгорая и не тратя каждый день на бесконечный гугл.
+            </p>
+          </div>
+        </section>
+
+        <!-- Бонусы -->
+        <section>
+          <h2 class="section-title">Бонусы, которые вы получите</h2>
+          <div class="card">
+            <ul class="list">
+              <li><span class="icon">🎁</span><span><span class="highlight">Шаблон Google Maps</span> со слоями по дням: вы сможете подставить даже свои даты.</span></li>
+              <li><span class="icon">🎁</span><span>Список проверенных <span class="highlight">кафе и ресторанов</span> вокруг Las Canteras и Vegueta.</span></li>
+              <li><span class="icon">🎁</span><span>Готовый список, <span class="highlight">что взять с собой</span> на месяц на Гран Канарию (одежда, лекарства, техника).</span></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Правая колонка: цена, формат, отзывы, FAQ -->
+      <aside>
+        <section id="buy">
+          <h2 class="section-title">Формат и цена</h2>
+          <p class="section-sub">Гид доступен в электронном формате. Вы сможете открыть его на телефоне, ноутбуке и сразу перейти по всем ссылкам и картам.</p>
+          <div class="price-card">
+            <div class="price-main">
+              29 € <span>за полный набор гида</span>
+            </div>
+            <div class="price-note">
+              Стартовая цена предзаказа. Потом стоимость будет выше.
+            </div>
+            <div class="cta-col" style="margin-top:12px;">
+              <a class="btn-primary" href="#"
+                 onclick="alert('Здесь позже будет ссылка на оплату / предзаказ. Пока вы можете заменить href на ссылку вашего магазина.'); return false;">
+                Оплатить / оформить предзаказ →
+              </a>
+              <div class="bonus">
+                💡 После оплаты вы получаете письмо с ссылкой на PDF-гид и шаблон карты в течение 24 часов. 
+                Текст тут вы сможете поменять под свою реальную механику.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section style="margin-top:24px;">
+          <h2 class="section-title">Отзывы (скоро)</h2>
+          <div class="card">
+            <p class="muted">
+              На этом месте будут живые отзывы тех, кто уже съездил на Гран Канарию с вашим маршрутом. 
+              Пока можно оставить 2–3 "заглушки" или первичные отзывы друзей.
+            </p>
+            <ul class="list" style="margin-top:10px;">
+              <li>
+                <span class="icon">💬</span>
+                <span><span class="highlight">"Наконец то не пришлось гуглить каждый день, чем заняться завтра. Просто открывали карту и шли."</span><br><span class="muted">— Марина и Сергей</span></span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section style="margin-top:24px;">
+          <h2 class="section-title">FAQ</h2>
+          <div class="faq-item">
+            <div class="faq-q">Как я получу гид после оплаты?</div>
+            <div class="faq-a">Вы получите письмо на почту с ссылкой на PDF и доступами к Google Maps шаблону. Этот текст вы поменяете под свою схему.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Если у нас не месяц, а 10–14 дней, будет полезно?</div>
+            <div class="faq-a">Да. Вы просто выбираете нужные дни и маршруты: например, только Las Palmas + дюны + один уикенд в горах или на юге.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Нужна ли машина на весь срок?</div>
+            <div class="faq-a">Нет. В гайде я отдельно отмечаю дни, когда машину реально стоит брать, а когда можно обойтись пешком и автобусами.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Подходит ли гид, если один из нас работает удаленно?</div>
+            <div class="faq-a">Да, это как раз ваш сценарий: часть маршрутов сделана так, чтобы один мог работать, а второй исследовать остров и не скучать.</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Диана. Travel-гид по Гран Канарии.</div>
+      <div>
+        Вопросы по гиду: <span class="link">ваш email / телеграм</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
